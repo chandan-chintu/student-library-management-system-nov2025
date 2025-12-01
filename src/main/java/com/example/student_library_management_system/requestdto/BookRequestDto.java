@@ -1,0 +1,83 @@
+package com.example.student_library_management_system.requestdto;
+
+import com.example.student_library_management_system.enums.Category;
+import jakarta.persistence.Column;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+
+public class BookRequestDto {
+
+    private String title;
+    private String publisherName;
+    private String publishedDate;
+    private int pages;
+    private boolean availability;
+    private Category Category;
+    private String rackNo;
+
+    private int cardId;
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getPublisherName() {
+        return publisherName;
+    }
+
+    public void setPublisherName(String publisherName) {
+        this.publisherName = publisherName;
+    }
+
+    public String getPublishedDate() {
+        return publishedDate;
+    }
+
+    public void setPublishedDate(String publishedDate) {
+        this.publishedDate = publishedDate;
+    }
+
+    public int getPages() {
+        return pages;
+    }
+
+    public void setPages(int pages) {
+        this.pages = pages;
+    }
+
+    public boolean isAvailability() {
+        return availability;
+    }
+
+    public void setAvailability(boolean availability) {
+        this.availability = availability;
+    }
+
+    public com.example.student_library_management_system.enums.Category getCategory() {
+        return Category;
+    }
+
+    public void setCategory(com.example.student_library_management_system.enums.Category category) {
+        Category = category;
+    }
+
+    public String getRackNo() {
+        return rackNo;
+    }
+
+    public void setRackNo(String rackNo) {
+        this.rackNo = rackNo;
+    }
+
+    public int getCardId() {
+        return cardId;
+    }
+
+    public void setCardId(int cardId) {
+        this.cardId = cardId;
+    }
+}
