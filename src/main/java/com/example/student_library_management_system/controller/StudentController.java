@@ -22,9 +22,14 @@ public class StudentController {
     }
 
     @GetMapping("/findById/{id}")
-    public Student findStudentById(@PathVariable int id){
-        Student student = studentService.findStudentById(id);
-        return student;
+    public Object findStudentById(@PathVariable int id){
+        try {
+            Student student = studentService.findStudentById(id);
+            return student;
+        } catch (Exception e){
+            System.out.println("Exception occurred : "+e.getMessage());
+            return "Exception occurred : "+e.getMessage();
+        }
     }
 
     @GetMapping("/findBypage")
@@ -49,5 +54,17 @@ public class StudentController {
     public String updateStudentPut(@PathVariable int id, @RequestBody StudentRequestDto studentRequestDto){
         String respnse = studentService.updateStudentPut(id, studentRequestDto);
         return respnse;
+    }
+
+    @GetMapping("/findByEmail")
+    public Student getStudentByEmail(@RequestParam String email){
+        Student student = studentService.findStudentByEmail(email);
+        return student;
+    }
+
+    @GetMapping("/findByDept")
+    public List<Student> getStudentByDept(@RequestParam String dept){
+        List<Student> studentList = studentService.findStudentByDept(dept);
+        return studentList;
     }
 }

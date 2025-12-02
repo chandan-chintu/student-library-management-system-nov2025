@@ -12,6 +12,8 @@ public class Student {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
+    //private String rollNo;
+
     @Column(name="name", nullable = false)
     private String name;
 

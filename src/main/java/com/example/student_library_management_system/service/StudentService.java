@@ -52,7 +52,7 @@ public class StudentService {
         if(studentOptional.isPresent()){
             return studentOptional.get();
         } else{
-            return null;
+            throw new RuntimeException("Student with id : "+id+" is not found");
         }
     }
 
@@ -114,5 +114,15 @@ public class StudentService {
         } else{
             return "Student not found hence cannot update";
         }
+    }
+
+    public Student findStudentByEmail(String email){
+       Student student = studentRepository.findStudentByEmail(email);
+       return student;
+    }
+
+    public List<Student> findStudentByDept(String dept){
+        List<Student> studentList = studentRepository.findStudentByDept(dept);
+        return studentList;
     }
 }
